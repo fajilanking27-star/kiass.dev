@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prompt UI</title> 
+  <style>
+    body {
+      background: linear-gradient(to bottom, #d16fd1, #e9e6e8);
+      color: #0a0a0a;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 120vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #typewriter {
+      font-size: 24px;
+      border-right: 2px solid white;
+      white-space: nowrap;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .heart-wrapper {
+      position: absolute;
+      animation: floatUp linear forwards;
+      opacity: 0;
+    }
+
+    .heart {
+      width: 20px;
+      height: 20px;
+      background-color: purple;
+      transform: rotate(45deg);
+      animation: heartbeat 1s ease-in-out infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: purple;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate(0, 0); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: var(--direction); opacity: 0; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1) rotate(45deg); }
+      50% { transform: scale(1.3) rotate(45deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="typewriter"></div>
+
+  <script>
+    function createHeart() {
+      const wrapper = document.createElement('div');
+      wrapper.classList.add('heart-wrapper');
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+
+      wrapper.style.left = Math.random() * 100 + 'vw';
+
+      const floatDuration = 3 + Math.random() * 3;
+      wrapper.style.top = '100vh';
+      wrapper.style.animationDuration = `${floatDuration}s`;
+      wrapper.style.animationDelay = `0s`;
+
+      const xDrift = (Math.random() * 100 - 50).toFixed(0);
+      const yDrift = -120;
+      wrapper.style.setProperty('--direction', `translate(${xDrift}vw, ${yDrift}vh)`);
+
+      wrapper.appendChild(heart);
+      document.body.appendChild(wrapper);
+
+      setTimeout(() => wrapper.remove(), floatDuration * 1000);
+    }
+
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createHeart, i * 150);
+    }
+
+    setInterval(createHeart, 300);
+
+    const phrases = [
+      "hi jiaang<33...",
+      "how r u?",
+      "i hope your'e doing welll!""
+      "i missu somats",
+      "hehe",
+      "and uhmm",
+      "i hope you know that..",
+      "i love you somats",
+      "woaahh :P",
+      "byee"
+    ];
+
+    const el = document.getElementById("typewriter");
+    let phraseIndex = 0;
+    let charIndex = 0;
+
+    function typeNextCharacter() {
+      if (phraseIndex >= phrases.length) return;
+
+      if (charIndex < phrases[phraseIndex].length) {
+        el.textContent += phrases[phraseIndex][charIndex];
+        charIndex++;
+        setTimeout(typeNextCharacter, 80);
+      } else {
+        setTimeout(() => {
+          el.textContent = '';
+          phraseIndex++;
+          charIndex = 0;
+          setTimeout(typeNextCharacter, 300);
+        }, 1000);
+      }
+    }
+
+    typeNextCharacter();
+  </script>
+</body>
+</html>
